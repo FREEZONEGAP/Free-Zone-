@@ -1,516 +1,170 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#02040f">
-<title>FREE ZONE</title>
-
-<!-- فونت‌ها (اختیاری): اگر لود نشوند، فونت‌های پیش‌فرض جایگزین می‌شوند -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Zone</title>
+<meta name="description" content="Free Zone — all our links in one place.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" media="print" onload="this.media='all'"
-      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Vazirmatn:wght@400;600;800&display=swap">
-
-<noscript><style>#loader{display:none!important}body.loading{overflow:auto!important}</style></noscript>
-
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { brand:'#5C7D52', vibrant:'#74b72e', brandDark:'#4a6541' },
+    fontFamily: { sans:['Inter','Tahoma','ui-sans-serif','system-ui','sans-serif'] }
+  } } }
+</script>
 <style>
-:root{
-  --bg:#02040f;
-  --blue:#00c8ff;
-  --blue2:#1f6bff;
-  --gold:#ffd24a;
-  --gold2:#ff9d00;
-}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{min-height:100%}
-body{
-  background:var(--bg);
-  color:#eaf6ff;
-  font-family:'Vazirmatn',Tahoma,'Segoe UI',system-ui,sans-serif;
-  min-height:100vh;min-height:100dvh;
-  overflow-x:hidden;
-}
-body.loading{overflow:hidden}
-
-/* ---------- پس‌زمینه نئونی ---------- */
-body::before{
-  content:"";position:fixed;inset:0;z-index:-3;
-  background:
-    radial-gradient(60vmax 60vmax at 12% 8%, rgba(0,120,255,.24), transparent 60%),
-    radial-gradient(55vmax 55vmax at 92% 96%, rgba(255,175,0,.17), transparent 60%),
-    linear-gradient(180deg,#02040f,#050a1f 60%,#03060f);
-}
-body::after{
-  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
-  background-image:
-    linear-gradient(rgba(0,200,255,.06) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(0,200,255,.06) 1px,transparent 1px);
-  background-size:44px 44px;
-  -webkit-mask-image:radial-gradient(ellipse at center,#000 25%,transparent 80%);
-          mask-image:radial-gradient(ellipse at center,#000 25%,transparent 80%);
-}
-.particles{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.particles span{
-  position:absolute;bottom:-12px;border-radius:50%;opacity:0;
-  animation:rise-p linear infinite;
-}
-@keyframes rise-p{
-  0%{transform:translateY(0);opacity:0}
-  10%{opacity:.9}
-  100%{transform:translateY(-112vh);opacity:0}
-}
-
-/* ---------- عنوان نئونی FREE ZONE ---------- */
-.neon-title{
-  font-family:'Orbitron','Arial Black',Impact,sans-serif;
-  font-weight:900;
-  direction:ltr;
-  display:flex;justify-content:center;align-items:center;
-  gap:.4em;
-  font-size:clamp(2.1rem,11vw,4.4rem);
-  letter-spacing:.06em;
-  line-height:1.1;
-  user-select:none;
-}
-.neon-title .word{display:flex}
-.neon-title .l{
-  display:inline-block;
-  margin:0 .015em;
-  animation:pulse 2.6s ease-in-out var(--d,0s) infinite;
-}
-.neon-title .free .l{
-  color:#e9fbff;
-  text-shadow:0 0 3px #fff,0 0 9px var(--blue),0 0 20px var(--blue),0 0 40px var(--blue2),0 0 78px var(--blue2);
-}
-.neon-title .zone .l{
-  color:#fff7dc;
-  text-shadow:0 0 3px #fff,0 0 9px var(--gold),0 0 20px var(--gold),0 0 40px var(--gold2),0 0 78px var(--gold2);
-}
-.neon-title .l.fl{
-  animation:pulse 2.6s ease-in-out var(--d,0s) infinite, flicker 4.8s linear var(--d,0s) infinite;
-}
-@keyframes pulse{
-  0%,100%{filter:brightness(1)}
-  50%{filter:brightness(1.55) drop-shadow(0 0 6px currentColor)}
-}
-@keyframes flicker{
-  0%,19%,21%,25%,60%,64%,100%{opacity:1}
-  20%,62%{opacity:.22}
-  23%{opacity:.6}
-}
-.neon-line{
-  width:min(62vw,300px);height:3px;margin:16px auto 0;border-radius:3px;
-  background:linear-gradient(90deg,var(--blue),var(--gold),var(--blue));
-  background-size:200% 100%;
-  box-shadow:0 0 10px var(--blue),0 0 22px var(--gold);
-  animation:slide 3s linear infinite;
-}
-@keyframes slide{to{background-position:-200% 0}}
-
-/* ---------- صفحه لودینگ ---------- */
-#loader{
-  position:fixed;inset:0;z-index:100;overflow:hidden;
-  display:flex;flex-direction:column;align-items:center;
-  background:
-    radial-gradient(60vmax 60vmax at 12% 8%, rgba(0,120,255,.26), transparent 60%),
-    radial-gradient(55vmax 55vmax at 92% 96%, rgba(255,175,0,.18), transparent 60%),
-    linear-gradient(180deg,#02040f,#050a1f 60%,#03060f);
-  transition:opacity .8s ease, visibility .8s ease;
-}
-#loader::before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:
-    linear-gradient(rgba(0,200,255,.06) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(0,200,255,.06) 1px,transparent 1px);
-  background-size:44px 44px;
-  -webkit-mask-image:radial-gradient(ellipse at center,#000 25%,transparent 80%);
-          mask-image:radial-gradient(ellipse at center,#000 25%,transparent 80%);
-}
-#loader.hide{opacity:0;visibility:hidden}
-/* لوگوی خاموش که حرف‌به‌حرف روشن می‌شود */
-.logo-wrap{
-  position:relative;z-index:3;flex:1;width:100%;
-  display:flex;align-items:center;justify-content:center;
-  padding:calc(env(safe-area-inset-top,0px) + 3vh) 16px 0;
-}
-.logo{
-  position:relative;
-  display:flex;flex-direction:column;align-items:center;gap:.06em;
-  direction:ltr;
-  font-family:'Orbitron','Arial Black',Impact,sans-serif;font-weight:900;
-  font-size:clamp(3.3rem,19vw,7rem);
-  line-height:1;letter-spacing:.05em;
-  user-select:none;
-}
-.logo::before{
-  content:"";position:absolute;inset:-24% -20%;pointer-events:none;z-index:-1;
-  background:
-    radial-gradient(ellipse 62% 36% at 50% 30%,rgba(0,200,255,.26),transparent 72%),
-    radial-gradient(ellipse 62% 36% at 50% 70%,rgba(255,185,40,.22),transparent 72%);
-  opacity:var(--lit,0);
-  transition:opacity .6s ease;
-}
-.logo .row{display:flex;justify-content:center}
-.logo .ch{
-  position:relative;display:inline-block;
-  color:#070e22;
-  -webkit-text-stroke:1.5px var(--off,rgba(110,150,210,.34));
-}
-.logo .row.g .ch{--off:rgba(215,172,90,.32)}
-.logo .ch::after{
-  content:attr(data-ch);
-  position:absolute;left:0;top:0;
-  -webkit-text-stroke:0;
-  opacity:0;
-  transition:opacity .5s ease;
-  pointer-events:none;
-}
-.logo .row.b .ch::after{
-  color:#e9fbff;
-  text-shadow:0 0 3px #fff,0 0 10px var(--blue),0 0 24px var(--blue),0 0 50px var(--blue2);
-}
-.logo .row.g .ch::after{
-  color:#fff7dc;
-  text-shadow:0 0 3px #fff,0 0 10px var(--gold),0 0 24px var(--gold),0 0 50px var(--gold2);
-}
-.logo .ch.on::after{
-  opacity:1;
-  animation:ignite .95s linear, buzz 3.4s ease-in-out .95s infinite;
-}
-@keyframes ignite{
-  0%{opacity:0}
-  7%{opacity:1}
-  13%{opacity:.05}
-  22%{opacity:.95}
-  30%{opacity:.15}
-  42%{opacity:1}
-  50%{opacity:.4}
-  62%{opacity:1}
-  100%{opacity:1}
-}
-@keyframes buzz{0%,100%{filter:brightness(1)}50%{filter:brightness(1.22)}}
-.logo-line{
-  width:62%;height:4px;margin-top:.14em;border-radius:4px;
-  background:linear-gradient(90deg,var(--blue),var(--gold),var(--blue));
-  background-size:200% 100%;
-  opacity:.12;
-  transition:opacity .6s ease, box-shadow .6s ease;
-}
-.logo.all .logo-line{
-  opacity:1;
-  box-shadow:0 0 10px var(--blue),0 0 24px var(--gold);
-  animation:slide 3s linear infinite;
-}
-
-/* نوار پیشرفت */
-.progress{
-  position:relative;z-index:3;
-  width:min(80vw,330px);
-  padding-bottom:calc(env(safe-area-inset-bottom,0px) + 9vh);
-  text-align:center;
-}
-.bar{
-  height:8px;border-radius:8px;overflow:hidden;
-  background:rgba(255,255,255,.07);
-  box-shadow:inset 0 0 6px rgba(0,0,0,.6),0 0 10px rgba(0,200,255,.25);
-}
-.bar i{
-  display:block;height:100%;width:0;border-radius:8px;
-  background:linear-gradient(90deg,var(--blue2),var(--blue),var(--gold));
-  box-shadow:0 0 12px var(--blue),0 0 20px var(--gold);
-}
-.pct{
-  margin-top:14px;
-  font-family:'Orbitron',Arial,sans-serif;font-weight:700;
-  font-size:1.5rem;direction:ltr;color:#fff4cc;
-  text-shadow:0 0 6px var(--gold),0 0 16px var(--gold2);
-}
-.txt{margin-top:6px;font-size:.95rem;color:rgba(210,232,255,.75)}
-.dots i{font-style:normal;animation:blink 1.2s infinite both}
-.dots i:nth-child(2){animation-delay:.2s}
-.dots i:nth-child(3){animation-delay:.4s}
-@keyframes blink{0%,80%,100%{opacity:.15}40%{opacity:1}}
-
-/* ---------- صفحه اصلی ---------- */
-#app{
-  position:relative;
-  display:flex;flex-direction:column;align-items:center;
-  min-height:100vh;min-height:100dvh;
-  padding:calc(env(safe-area-inset-top,0px) + 7vh) 16px 40px;
-}
-.hero{text-align:center;margin-bottom:7vh;width:100%}
-.hero .sub{
-  margin-top:18px;font-size:1rem;color:rgba(214,234,255,.78);
-}
-body.ready .hero{animation:fade-down .9s cubic-bezier(.2,.8,.2,1) backwards}
-@keyframes fade-down{from{opacity:0;transform:translateY(-22px)}}
-
-.links{display:grid;gap:18px;width:min(92vw,520px)}
-.card{
-  --c1:var(--blue);--c2:var(--blue2);
-  --g1:rgba(0,200,255,.4);--g2:rgba(31,107,255,.28);
-  display:flex;align-items:center;gap:16px;
-  padding:18px;border-radius:22px;
-  text-decoration:none;color:#fff;
-  border:2px solid transparent;
-  background:
-    linear-gradient(rgba(5,12,34,.94),rgba(5,12,34,.94)) padding-box,
-    linear-gradient(120deg,var(--c1),var(--c2)) border-box;
-  box-shadow:0 0 14px var(--g1),0 0 36px var(--g2);
-  transition:transform .25s ease, box-shadow .25s ease;
-}
-.card.gold{--c1:var(--gold);--c2:var(--gold2);--g1:rgba(255,200,60,.42);--g2:rgba(255,157,0,.26)}
-.card.mix{--c1:var(--blue);--c2:var(--gold);--g1:rgba(0,200,255,.4);--g2:rgba(255,200,60,.32)}
-.card.hot{--c1:var(--gold);--c2:var(--blue);--g1:rgba(255,200,60,.42);--g2:rgba(0,200,255,.3)}
-.card:hover,.card:focus-visible{
-  transform:translateY(-4px) scale(1.015);
-  box-shadow:0 0 22px var(--g1),0 0 62px var(--g2);
-  outline:none;
-}
-.card:active{transform:scale(.98)}
-body.ready .card{
-  animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards;
-  animation-delay:calc(var(--i) * .14s + .3s);
-}
-@keyframes rise{from{opacity:0;transform:translateY(28px)}}
-
-.ico{
-  flex:0 0 56px;height:56px;border-radius:16px;
-  display:grid;place-items:center;
-  color:var(--c1);
-  background:rgba(255,255,255,.04);
-  border:1.5px solid var(--c1);
-  box-shadow:0 0 12px var(--g1),inset 0 0 12px var(--g1);
-}
-.ico svg{width:28px;height:28px;filter:drop-shadow(0 0 5px var(--c1))}
-.meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-.meta b{
-  font-size:1.2rem;font-weight:800;
-  text-shadow:0 0 10px var(--g1);
-}
-.meta small{font-size:.9rem;color:rgba(220,236,255,.7)}
-.arrow{
-  flex:0 0 24px;color:var(--c1);
-  filter:drop-shadow(0 0 5px var(--c1));
-  transition:transform .25s ease;
-}
-.card:hover .arrow{transform:translateX(-5px)}
-
-@media (prefers-reduced-motion:reduce){
-  .logo .ch.on::after{animation:none}
-  .neon-title .l.fl{animation:pulse 2.6s ease-in-out var(--d,0s) infinite}
-}
+  html{scroll-behavior:smooth}
+  body{background:#F4F4F4;color:#111827;font-family:'Inter',Tahoma,sans-serif}
+  .dots{background-image:radial-gradient(#5C7D52 2px,transparent 2px);background-size:40px 40px;opacity:.15}
 </style>
 </head>
+<body>
 
-<body class="loading">
+<!-- HEADER -->
+<header class="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-[#F4F4F4]/70">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-2 font-extrabold text-xl tracking-tight">
+      <span class="w-9 h-9 rounded-xl bg-brand text-white flex items-center justify-center"><svg class="ic" data-i="leaf" width="20" height="20"></svg></span>
+      Free Zone
+    </a>
+    <nav class="hidden md:flex items-center gap-10 text-sm font-medium text-gray-600">
+      <a href="#links" class="hover:text-brand transition-all duration-300">Links</a>
+      <a href="#community" class="hover:text-brand transition-all duration-300">Community</a>
+    </nav>
+    <a href="https://t.me/FREEZONE_REG_BOT" target="_blank" rel="noopener" class="bg-brand hover:bg-brandDark text-white text-sm font-semibold px-5 py-3 rounded-xl shadow-lg shadow-green-900/20 transition-all duration-300 ease-in-out">Get Started</a>
+  </div>
+</header>
 
-<div class="particles" id="particles" aria-hidden="true"></div>
+<main>
+<!-- HERO -->
+<section class="relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8 min-h-[calc(100vh-100px)] pt-28 pb-12 flex items-center relative">
+    <video class="absolute right-0 top-1/2 -translate-y-1/2 w-[420px] h-[420px] md:w-[560px] md:h-[560px] lg:w-[700px] lg:h-[700px] object-contain mix-blend-multiply opacity-30 md:opacity-100 pointer-events-none"
+      autoplay loop muted playsinline
+      src="https://strvid.nyc3.cdn.digitaloceanspaces.com/motionsite/floating_island_bg_hero.mp4"></video>
 
-<!-- ========== صفحه لودینگ ========== -->
-<div id="loader" role="status" aria-live="polite">
-  <div class="logo-wrap">
-    <div class="logo" id="logo" role="img" aria-label="FREE ZONE">
-      <div class="logo-line"></div>
+    <div class="relative z-10 w-full lg:w-[55%]">
+      <p class="text-xs sm:text-sm font-bold uppercase tracking-widest text-brand mb-5">Welcome to</p>
+      <h1 class="text-[3rem] sm:text-[4rem] lg:text-[5.5rem] font-extrabold leading-[1.1] tracking-tight text-[#0F172A]">Free <span class="text-brand">Zone</span></h1>
+      <p class="mt-6 text-lg text-gray-600 max-w-md" dir="rtl">همه‌ی لینک‌های گروه، یک‌جا و در دسترس.</p>
+      <a href="#links" class="mt-10 inline-flex items-center gap-3 bg-brand hover:bg-brandDark text-white font-semibold px-8 py-4 rounded-xl shadow-lg shadow-green-900/20 hover:shadow-xl transition-all duration-300 ease-in-out">
+        Explore Links <svg class="ic" data-i="arrow" width="20" height="20"></svg>
+      </a>
+
+      <div class="mt-16">
+        <p class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-4">Find us on</p>
+        <div class="flex flex-wrap gap-x-8 gap-y-3 text-gray-500 font-semibold grayscale">
+          <a href="https://t.me/free_zone111" target="_blank" rel="noopener" class="flex items-center gap-2 hover:text-brand transition-all duration-300"><svg class="ic" data-i="send" width="18" height="18"></svg>Telegram</a>
+          <a href="https://ble.ir/freezone1" target="_blank" rel="noopener" class="flex items-center gap-2 hover:text-brand transition-all duration-300"><svg class="ic" data-i="chat" width="18" height="18"></svg>Bale</a>
+          <a href="https://platoapp.com/link/2mhtym4omn75p" target="_blank" rel="noopener" class="flex items-center gap-2 hover:text-brand transition-all duration-300"><svg class="ic" data-i="star" width="18" height="18"></svg>Plato</a>
+          <a href="https://meet.google.com/buh-uwii-vtu" target="_blank" rel="noopener" class="flex items-center gap-2 hover:text-brand transition-all duration-300"><svg class="ic" data-i="video" width="18" height="18"></svg>Meet</a>
+        </div>
+      </div>
     </div>
   </div>
+</section>
 
-  <div class="progress">
-    <div class="bar"><i id="bar"></i></div>
-    <div class="pct" id="pct">0%</div>
-    <div class="txt">در حال بارگذاری<span class="dots"><i>.</i><i>.</i><i>.</i></span></div>
+<!-- LINKS (4 cards) -->
+<section id="links" class="relative bg-[#FAFAFA] py-24 md:py-28 overflow-hidden">
+  <div class="absolute inset-0 dots"></div>
+  <div class="absolute -top-40 -left-40 w-[420px] h-[420px] rounded-full border border-brand/20"></div>
+  <div class="absolute -bottom-48 -right-48 w-[520px] h-[520px] rounded-full border border-brand/20"></div>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-8">
+    <div class="text-center mb-20">
+      <div class="inline-flex items-center gap-4 text-xs sm:text-sm font-bold uppercase tracking-widest text-brand">
+        <span class="w-10 h-px bg-brand/40"></span>FREE <svg class="ic" data-i="leaf" width="16" height="16"></svg> ZONE<span class="w-10 h-px bg-brand/40"></span>
+      </div>
+      <h2 class="mt-5 text-4xl sm:text-[2.75rem] font-extrabold tracking-tight text-[#0F172A] leading-tight">Main Links</h2>
+    </div>
+    <div id="mainCards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-16"></div>
   </div>
-</div>
+</section>
 
-<!-- ========== صفحه اصلی ========== -->
-<main id="app">
-  <header class="hero">
-    <h1 class="neon-title" data-neon>FREE ZONE</h1>
-    <div class="neon-line"></div>
-    <p class="sub">برای ورود، روی یکی از گزینه‌ها بزنید</p>
-  </header>
-
-  <nav class="links">
-    <a class="card gold" style="--i:0" href="https://t.me/FREEZONE_REG_BOT" target="_blank" rel="noopener noreferrer">
-      <span class="ico">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v4a4 4 0 0 1-8 0V4z"/><path d="M8 5H5v1.5A3 3 0 0 0 8 9.5M16 5h3v1.5A3 3 0 0 1 16 9.5"/><path d="M12 12v4M8.5 20h7M10 16h4v4h-4z"/></svg>
-      </span>
-      <span class="meta"><b>ثبت‌نام تورنومنت</b><small>ورود مستقیم به ربات تلگرام</small></span>
-      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
-    </a>
-
-    <a class="card hot" style="--i:1" href="https://freezonegap.github.io/Freezone-music/" target="_blank" rel="noopener noreferrer">
-      <span class="ico">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>
-      </span>
-      <span class="meta"><b>سایت FREE ZONE MUSIC</b><small>ورود مستقیم به سایت موزیک</small></span>
-      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
-    </a>
-
-    <a class="card hot" style="--i:2" href="https://platoapp.com/link/2mhtym4omn75p" target="_blank" rel="noopener noreferrer">
-      <span class="ico">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4L12 3z"/><path d="M19 3v3M17.5 4.5h3"/></svg>
-      </span>
-      <span class="meta"><b>FREE ZONE AURA 🔥</b><small>ورود مستقیم</small></span>
-      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
-    </a>
-
-    <a class="card" style="--i:3" href="https://meet.google.com/buh-uwii-vtu" target="_blank" rel="noopener noreferrer">
-      <span class="ico">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/></svg>
-      </span>
-      <span class="meta"><b>Google Meet</b><small>ورود مستقیم به جلسه</small></span>
-      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
-    </a>
-
-    <a class="card gold" style="--i:4" href="https://t.me/free_zone111" target="_blank" rel="noopener noreferrer">
-      <span class="ico">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 3.5L2.5 11l6.5 2.2L11.5 20l3.2-4.4 4.8 3.6L21.5 3.5z"/><path d="M9 13.2l8.5-6.2"/></svg>
-      </span>
-      <span class="meta"><b>گروه تلگرام</b><small>عضویت در گروه</small></span>
-      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
-    </a>
-
-    <a class="card" style="--i:5" href="https://ble.ir/freezone1" target="_blank" rel="noopener noreferrer">
-      <span class="ico">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.2a8 8 0 0 1-11.6 7.1L4 19.5l1.3-4.4A8 8 0 1 1 20.5 11.2z"/><path d="M9 10.5h6M9 13.5h3.8"/></svg>
-      </span>
-      <span class="meta"><b>گروه بله</b><small>عضویت در گروه</small></span>
-      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
-    </a>
-
-    <a class="card mix" style="--i:6" href="https://imgurl.ir/" target="_blank" rel="noopener noreferrer">
-      <span class="ico">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4 4 0 0 1-.5 8.5H7z"/><path d="M12 16v-5.5M9.5 12.5L12 10l2.5 2.5"/></svg>
-      </span>
-      <span class="meta"><b>سایت آپلود</b><small>آپلود سریع عکس و فایل</small></span>
-      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
-    </a>
-  </nav>
+<!-- COMMUNITY (3 cards) -->
+<section id="community" class="py-24 md:py-28">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8">
+    <div class="flex items-end justify-between mb-12 gap-4">
+      <div>
+        <p class="text-xs sm:text-sm font-bold uppercase tracking-widest text-brand mb-3">Community</p>
+        <h2 class="text-4xl sm:text-[2.75rem] font-extrabold tracking-tight text-[#0F172A] leading-tight">Join &amp; Share</h2>
+      </div>
+    </div>
+    <div id="projCards" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+  </div>
+</section>
 </main>
 
+<footer class="bg-[#0F172A] text-gray-400 py-14">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col md:flex-row gap-8 md:items-center md:justify-between">
+    <div class="flex items-center gap-2 text-white font-extrabold text-xl tracking-tight">
+      <span class="w-9 h-9 rounded-xl bg-brand flex items-center justify-center"><svg class="ic" data-i="leaf" width="20" height="20"></svg></span>Free Zone
+    </div>
+    <div class="flex flex-wrap gap-x-8 gap-y-3 text-sm" id="footLinks" dir="rtl"></div>
+  </div>
+  <p class="max-w-7xl mx-auto px-4 sm:px-8 mt-10 text-xs text-gray-500">&copy; Free Zone</p>
+</footer>
+
 <script>
-(function(){
-  /* --- ساخت حروف نئونی FREE ZONE --- */
-  document.querySelectorAll('[data-neon]').forEach(function(el){
-    var words = el.textContent.trim().split(/\s+/);
-    el.textContent = '';
-    el.setAttribute('aria-label','FREE ZONE');
-    var n = 0;
-    words.forEach(function(w, wi){
-      var word = document.createElement('span');
-      word.className = 'word ' + (wi === 0 ? 'free' : 'zone');
-      word.setAttribute('aria-hidden','true');
-      w.split('').forEach(function(ch){
-        var l = document.createElement('span');
-        l.className = 'l' + ((n === 1 || n === 6) ? ' fl' : '');
-        l.textContent = ch;
-        l.style.setProperty('--d', (n * 0.28).toFixed(2) + 's');
-        word.appendChild(l);
-        n++;
-      });
-      el.appendChild(word);
-    });
+  const P = {
+    leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+    arrow:'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+    upright:'<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
+    send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+    chat:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+    star:'<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+    video:'<path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
+    trophy:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+    music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+    upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/>'
+  };
+  const svg = (name, size, extra='') => `<svg ${extra} width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[name]}</svg>`;
+  const hydrate = () => document.querySelectorAll('svg.ic').forEach(el => {
+    el.setAttribute('viewBox','0 0 24 24'); el.setAttribute('fill','none'); el.setAttribute('stroke','currentColor');
+    el.setAttribute('stroke-width','2'); el.setAttribute('stroke-linecap','round'); el.setAttribute('stroke-linejoin','round');
+    el.innerHTML = P[el.dataset.i];
   });
 
-  /* --- لوگوی FREE ZONE: خاموش شروع می‌شود و حرف‌به‌حرف روشن می‌شود --- */
-  (function(){
-    var logo = document.getElementById('logo');
-    if (!logo) return;
-    var line = logo.querySelector('.logo-line');
-    var chars = [];
-    [['FREE','b'],['ZONE','g']].forEach(function(r){
-      var row = document.createElement('div');
-      row.className = 'row ' + r[1];
-      r[0].split('').forEach(function(c){
-        var s = document.createElement('span');
-        s.className = 'ch';
-        s.textContent = c;
-        s.setAttribute('data-ch', c);
-        row.appendChild(s);
-        chars.push(s);
-      });
-      logo.insertBefore(row, line);
-    });
+  const main = [
+    {t:'ثبت نام در تورنومنت', s:'Telegram Bot', u:'https://t.me/FREEZONE_REG_BOT', i:'trophy', g:'from-[#5C7D52] to-[#2f4a2a]'},
+    {t:'سایت موزیک', s:'Free Zone Music', u:'https://freezonegap.github.io/Freezone-music/', i:'music', g:'from-[#74b72e] to-[#3f6b1c]'},
+    {t:'Free Zone AURA', s:'Plato', u:'https://platoapp.com/link/2mhtym4omn75p', i:'star', g:'from-[#6f9462] to-[#35512d]'},
+    {t:'Google Meet', s:'Live Meeting', u:'https://meet.google.com/buh-uwii-vtu', i:'video', g:'from-[#4a6541] to-[#1f3319]'}
+  ];
+  const proj = [
+    {t:'گروه تلگرام', s:'Telegram', u:'https://t.me/free_zone111', i:'send', g:'from-[#2f4a2a] to-[#111827]'},
+    {t:'گروه بله', s:'Bale', u:'https://ble.ir/freezone1', i:'chat', g:'from-[#3f6b1c] to-[#0F172A]'},
+    {t:'سایت آپلود', s:'Image Upload', u:'https://imgurl.ir/', i:'upload', g:'from-[#4a6541] to-[#111827]'}
+  ];
 
-    var START = 450, STEP = 400, HOLD = 1700, OFF = 900;
-    function run(){
-      if (!logo.isConnected) return;
-      var n = chars.length, last = START + (n - 1) * STEP;
-      chars.forEach(function(c, i){
-        setTimeout(function(){
-          c.classList.add('on');
-          logo.style.setProperty('--lit', ((i + 1) / n).toFixed(2));
-          if (i === n - 1) logo.classList.add('all');
-        }, START + i * STEP);
-      });
-      /* بعد از چند لحظه نگه‌داشتن، همه خاموش می‌شوند و دوباره از اول (اگر هنوز لود نشده) */
-      setTimeout(function(){
-        chars.forEach(function(c){ c.classList.remove('on'); });
-        logo.classList.remove('all');
-        logo.style.setProperty('--lit', '0');
-      }, last + 950 + HOLD);
-      setTimeout(run, last + 950 + HOLD + OFF);
-    }
-    run();
-  })();
+  document.getElementById('mainCards').innerHTML = main.map(c => `
+    <a href="${c.u}" target="_blank" rel="noopener" class="group relative block bg-white rounded-[2rem] border-b-[6px] border-[#5C7D52] shadow-[0_10px_30px_rgb(0,0,0,0.06)] hover:-translate-y-2 hover:shadow-[0_20px_40px_rgb(0,0,0,0.08)] transition-all duration-300 ease-in-out">
+      <span class="absolute -top-7 left-8 z-20 w-16 h-16 rounded-2xl bg-[#5C7D52] text-white flex items-center justify-center shadow-lg group-hover:-translate-y-1 transition-all duration-300">${svg(c.i,28)}</span>
+      <div class="relative h-52 overflow-hidden rounded-t-[2rem] bg-gradient-to-br ${c.g}">
+        <div class="absolute inset-0 opacity-20" style="background-image:radial-gradient(#fff 2px,transparent 2px);background-size:28px 28px"></div>
+        <svg class="absolute bottom-0 left-0 w-full" viewBox="0 0 400 60" preserveAspectRatio="none" height="48"><path d="M0 60V28C80 4 160 0 240 14s110 22 160 4v14Z" fill="#fff"/><rect y="56" width="400" height="4" fill="#fff"/></svg>
+      </div>
+      <div class="px-8 pt-8 pb-10" dir="rtl">
+        <h3 class="text-xl font-bold text-[#111827]">${c.t}</h3>
+        <p class="mt-2 text-sm text-gray-500" dir="ltr">${c.s}</p>
+        <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#5C7D52]" dir="ltr">Open ${svg('arrow',16)}</span>
+      </div>
+    </a>`).join('');
 
-  /* --- ذرات نورانی پس‌زمینه --- */
-  var box = document.getElementById('particles');
-  for (var i = 0; i < 30; i++){
-    var s = document.createElement('span');
-    var size = 2 + Math.random() * 3.5;
-    var gold = Math.random() > 0.5;
-    var color = gold ? '#ffd24a' : '#00c8ff';
-    s.style.left = (Math.random() * 100) + '%';
-    s.style.width = s.style.height = size + 'px';
-    s.style.background = color;
-    s.style.boxShadow = '0 0 ' + (size * 3) + 'px ' + color;
-    s.style.animationDuration = (9 + Math.random() * 12) + 's';
-    s.style.animationDelay = (-Math.random() * 18) + 's';
-    box.appendChild(s);
-  }
+  document.getElementById('projCards').innerHTML = proj.map(c => `
+    <a href="${c.u}" target="_blank" rel="noopener" class="group relative block aspect-[4/5] rounded-2xl overflow-hidden bg-gradient-to-br ${c.g}">
+      <div class="absolute inset-0 flex items-center justify-center text-white/15 group-hover:scale-105 transition-transform duration-700">${svg(c.i,160)}</div>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+      <div class="absolute bottom-0 left-0 p-7 translate-y-4 group-hover:translate-y-0 transition-all duration-500 ease-in-out">
+        <p class="text-sm font-semibold text-[#74b72e]">${c.s}</p>
+        <h3 class="mt-1 text-2xl font-bold text-white">${c.t}</h3>
+      </div>
+    </a>`).join('');
 
-  /* --- منطق لودینگ --- */
-  var MIN_TIME = 4600;     /* حداقل زمان نمایش لودینگ (میلی‌ثانیه) */
-  var MAX_WAIT = 7000;     /* اگر لود کامل نشد، بعد از این زمان وارد شو */
-  var loader = document.getElementById('loader');
-  var bar = document.getElementById('bar');
-  var pct = document.getElementById('pct');
-  var start = performance.now();
-  var loaded = document.readyState === 'complete';
-  var progress = 0, done = false;
-
-  window.addEventListener('load', function(){ loaded = true; });
-
-  function finish(){
-    if (done) return;
-    done = true;
-    bar.style.width = '100%';
-    pct.textContent = '100%';
-    setTimeout(function(){
-      document.body.classList.remove('loading');
-      document.body.classList.add('ready');
-      loader.classList.add('hide');
-      setTimeout(function(){ if (loader.parentNode) loader.parentNode.removeChild(loader); }, 1000);
-    }, 380);
-  }
-
-  function tick(now){
-    var elapsed = now - start;
-    var ready = (loaded || elapsed > MAX_WAIT) && elapsed >= MIN_TIME;
-    var target = Math.min(elapsed / MIN_TIME, 1) * 92;
-    if (ready) target = 100;
-    progress += (target - progress) * 0.1;
-    if (ready && progress > 99.4) progress = 100;
-    bar.style.width = progress.toFixed(1) + '%';
-    pct.textContent = Math.round(progress) + '%';
-    if (progress >= 100){ finish(); return; }
-    requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
-})();
+  document.getElementById('footLinks').innerHTML = [...main, ...proj].map(c => `<a href="${c.u}" target="_blank" rel="noopener" class="hover:text-white transition-colors duration-300">${c.t}</a>`).join('');
+  hydrate();
 </script>
 </body>
 </html>
